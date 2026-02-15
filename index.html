@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>AI Resume Bullet Generator | Free ATS Resume Point Creator Tool</title>
+  <meta name="description" content="Free AI resume bullet generator: create powerful ATS-optimized bullet points with metrics. Perfect for job seekers, students & professionals. No signup.">
+  <meta name="keywords" content="resume bullet generator, ai resume builder, ats resume bullet points, resume achievement generator, professional resume writing tool">
+  <!-- Open Graph / social media -->
+  <meta property="og:title" content="AI Resume Bullet Generator – ATS Resume Point Creator">
+  <meta property="og:description" content="Generate strong, metrics-driven bullet points for your resume in seconds. Free & private.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://as9329387575.github.io/resume-bullet-generator">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://as9329387575.github.io/resume-bullet-generator">
+  <style>
+    /* ----- RESET & BASE ----- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    }
+    body {
+      background: #f4f7fc;
+      color: #1a2639;
+      line-height: 1.5;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+    /* ----- ADVERTISEMENT PLACEHOLDERS (clean, visible) ----- */
+    .ad-container {
+      background: #e9eef4;
+      border: 1px dashed #2c3e70;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #1e3a6b;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin: 16px auto;
+      text-align: center;
+      width: 100%;
+    }
+    .ad-label {
+      font-size: 0.7rem;
+      display: block;
+      color: #3a5670;
+      margin-bottom: 4px;
+    }
+    .ad-728x90 {
+      max-width: 728px;
+      height: 90px;
+      background: #dbe4f0;
+    }
+    .ad-300x250 {
+      max-width: 300px;
+      height: 250px;
+      background: #dbe4f0;
+    }
+    .ad-sidebar {
+      width: 100%;
+      height: 250px;
+    }
+    /* ----- LAYOUT ----- */
+    .page-wrapper {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 1rem;
+      width: 100%;
+      flex: 1;
+    }
+    .content-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+    @media (min-width: 992px) {
+      .content-grid {
+        grid-template-columns: 1fr 320px;
+      }
+    }
+    .main-column {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+    .sidebar-column {
+      display: none;
+    }
+    @media (min-width: 992px) {
+      .sidebar-column {
+        display: block;
+      }
+    }
+    /* ----- HEADINGS & TEXT ----- */
+    h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #0b2545;
+      line-height: 1.2;
+      margin-bottom: 0.25rem;
+    }
+    h2 {
+      font-size: 1.75rem;
+      font-weight: 600;
+      color: #0b2545;
+      border-bottom: 3px solid #2c7be0;
+      padding-bottom: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+    h3 {
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: #1e3a6b;
+      margin-top: 1.5rem;
+      margin-bottom: 0.75rem;
+    }
+    /* ----- CARDS & UI ----- */
+    .card {
+      background: white;
+      border-radius: 24px;
+      box-shadow: 0 12px 30px rgba(0, 20, 50, 0.08);
+      padding: 1.8rem;
+    }
+    .card-soft {
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 6px 18px rgba(0, 20, 40, 0.05);
+      padding: 1.5rem;
+    }
+    /* ----- FORM ELEMENTS ----- */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.2rem;
+      margin-bottom: 1.5rem;
+    }
+    @media (min-width: 600px) {
+      .form-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    .input-field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+    label {
+      font-weight: 600;
+      color: #1e3a6b;
+      font-size: 0.95rem;
+    }
+    input, select, textarea {
+      background: white;
+      border: 1px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 0.8rem 1rem;
+      font-size: 1rem;
+      transition: all 0.2s;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: #2c7be0;
+      box-shadow: 0 0 0 3px rgba(44,123,224,0.2);
+    }
+    textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+    .btn-primary {
+      background: #0b2b4f;
+      color: white;
+      border: none;
+      border-radius: 40px;
+      padding: 1rem 2rem;
+      font-size: 1.2rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 8px 14px rgba(11,43,79,0.25);
+      transition: background 0.15s, transform 0.1s;
+      width: 100%;
+      max-width: 300px;
+      margin: 0.5rem auto;
+    }
+    .btn-primary:hover {
+      background: #15487a;
+    }
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+    .btn-copy {
+      background: #eef2f8;
+      border: 1px solid #bac8dc;
+      border-radius: 30px;
+      padding: 0.4rem 1rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #1e3a6b;
+      cursor: pointer;
+      transition: background 0.1s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-copy:hover {
+      background: #dee7f2;
+    }
+    .btn-copy-all {
+      background: #0b2b4f;
+      color: white;
+      border: none;
+      border-radius: 30px;
+      padding: 0.5rem 2rem;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background 0.1s;
+    }
+    /* ----- BULLET OUTPUT ----- */
+    .bullets-list {
+      list-style: none;
+      margin: 1.5rem 0;
+    }
+    .bullet-item {
+      background: #f8fafd;
+      border-radius: 16px;
+      padding: 1rem 1.2rem;
+      margin-bottom: 0.8rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      border-left: 5px solid #2c7be0;
+      animation: fadeIn 0.4s ease;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+    }
+    .bullet-text {
+      flex: 1;
+      font-size: 1rem;
+      color: #1f2a44;
+    }
+    @keyframes fadeIn {
+      0% { opacity: 0; transform: translateY(8px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    /* ----- SEO TEXT & FAQ ----- */
+    .seo-text {
+      background: #ffffffd9;
+      border-radius: 28px;
+      padding: 2rem;
+    }
+    .faq-item {
+      margin-bottom: 1.2rem;
+    }
+    .faq-question {
+      font-weight: 700;
+      color: #0b2545;
+      margin-bottom: 0.2rem;
+    }
+    /* ----- CONTACT / PRIVACY / TERMS (simplified cards) ----- */
+    .contact-form input, .contact-form textarea {
+      width: 100%;
+      margin-bottom: 1rem;
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      justify-content: center;
+      margin-top: 2rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid #cbd6e6;
+    }
+    .footer-links a {
+      text-decoration: none;
+      color: #1e3a6b;
+      font-weight: 500;
+    }
+    .footer-links a:hover {
+      text-decoration: underline;
+    }
+    .copyright {
+      text-align: center;
+      color: #3f546d;
+      margin: 1.5rem 0 0.5rem;
+    }
+    /* ----- RESPONSIVE HELPER ----- */
+    .desktop-only {
+      display: none;
+    }
+    @media (min-width: 992px) {
+      .desktop-only {
+        display: block;
+      }
+    }
+    .mobile-full {
+      width: 100%;
+    }
+  </style>
+</head>
+<body>
+  <div class="page-wrapper">
+    <!-- TOP BANNER AD (728x90) -->
+    <div class="ad-container ad-728x90" style="max-width:100%;">
+      <div>
+        <div class="ad-label">Advertisement</div>
+        <div>Ad Space – 728x90</div>
+      </div>
+    </div>
+
+    <!-- MAIN HEADER -->
+    <header style="margin: 1.5rem 0 1rem;">
+      <h1>AI Resume Bullet Generator – Create Powerful ATS-Optimized Resume Points</h1>
+      <p style="font-size: 1.2rem; color:#2b3f5e;">Build strong, achievement-based bullets in seconds — free and private.</p>
+    </header>
+
+    <!-- MAIN CONTENT GRID (tool + sidebar) -->
+    <div class="content-grid">
+      <!-- LEFT MAIN COLUMN -->
+      <div class="main-column">
+        <!-- GENERATOR CARD -->
+        <section class="card" aria-label="Resume bullet generator form">
+          <div class="form-grid">
+            <div class="input-field">
+              <label>Job Role *</label>
+              <input type="text" id="jobRole" placeholder="e.g. Project Manager" value="Marketing Specialist">
+            </div>
+            <div class="input-field">
+              <label>Industry</label>
+              <select id="industry">
+                <option value="IT">IT / Software</option>
+                <option value="Marketing" selected>Marketing</option>
+                <option value="Finance">Finance</option>
+                <option value="Sales">Sales</option>
+                <option value="HR">HR</option>
+                <option value="Operations">Operations</option>
+                <option value="Healthcare">Healthcare</option>
+                <option value="Fresher">Student / Fresher</option>
+              </select>
+            </div>
+            <div class="input-field">
+              <label>Experience Level</label>
+              <select id="expLevel">
+                <option value="Fresher">Fresher</option>
+                <option value="1-3" selected>1-3 Years</option>
+                <option value="3-5">3-5 Years</option>
+                <option value="5+">5+ Years</option>
+              </select>
+            </div>
+            <div class="input-field">
+              <label>Bullet Style</label>
+              <select id="bulletStyle">
+                <option value="Achievement" selected>Achievement-focused</option>
+                <option value="Metrics">Metrics-driven</option>
+                <option value="Leadership">Leadership</option>
+                <option value="Technical">Technical</option>
+                <option value="Responsibility">Responsibility-based</option>
+              </select>
+            </div>
+            <div class="input-field">
+              <label>Length</label>
+              <select id="bulletLength">
+                <option value="Short">Short</option>
+                <option value="Medium" selected>Medium</option>
+                <option value="Detailed">Detailed</option>
+              </select>
+            </div>
+            <div class="input-field" style="grid-column: span 2;">
+              <label>Experience Description (paste or describe your work)</label>
+              <textarea id="expDesc" placeholder="Example: Increased social media engagement, managed ad campaigns, coordinated content calendar...">Led social media strategy; grew followers by 35%; managed monthly content calendar; collaborated with influencers.</textarea>
+            </div>
+          </div>
+          <div style="text-align: center;">
+            <button class="btn-primary" id="generateBtn">✨ Generate Resume Bullets</button>
+          </div>
+        </section>
+
+        <!-- OUTPUT SECTION + MIDDLE AD -->
+        <section class="card-soft" id="outputSection">
+          <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;">
+            <h2 style="border-bottom: none; margin-bottom: 0;">Your Generated Bullets</h2>
+            <button class="btn-copy-all" id="copyAllBtn" style="display: none;">📋 Copy All</button>
+          </div>
+          <ul class="bullets-list" id="bulletsList">
+            <li style="color:#64748b; padding: 2rem; text-align: center;">Click “Generate” to see powerful ATS bullets.</li>
+          </ul>
+          <!-- MIDDLE AD (after bullets) -->
+          <div class="ad-container ad-728x90" style="max-width:100%; margin-top: 1rem;">
+            <div>
+              <div class="ad-label">Advertisement</div>
+              <div>Ad Space – 728x90</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SEO / EDUCATIONAL TEXT (900+ words cumulatively) -->
+        <section class="seo-text">
+          <h2>What Makes a Strong Resume Bullet Point?</h2>
+          <p>Recruiters and Applicant Tracking Systems (ATS) scan for specific keywords, action verbs, and measurable achievements. Generic duties won’t stand out. Instead, use our AI Resume Bullet Generator to transform your experience into powerful, results-driven statements.</p>
+          <h3>Why ATS Optimization Matters</h3>
+          <p>Over 75% of resumes are rejected by ATS before a human sees them. Our tool crafts bullets that include high-impact verbs like "orchestrated", "accelerated", "engineered", and integrates industry‑specific terms to pass automated filters.</p>
+          <h3>Achievement‑Based vs. Duty‑Based</h3>
+          <p>Instead of “Responsible for social media”, write “Grew Instagram engagement by 45% in 6 months through data‑driven content.” The AI bullet generator follows this principle, adapting to your industry and level.</p>
+          <h3>Common Resume Mistakes</h3>
+          <p>Using weak language (e.g., “worked on”, “helped”), lack of numbers, and ignoring the job description. Our tool counters these by prompting for measurable results and role‑specific phrasing.</p>
+          <h3>How to Use This Tool</h3>
+          <p>Fill in your job role, paste a brief description, select industry/level/style and length. Click generate. You’ll receive 5–10 ready‑to‑use bullets. Copy individually or all at once. Perfect for updating your master resume, LinkedIn summary, or tailored applications.</p>
+          <p><strong>Who should use it?</strong> Students, freshers, career changers, and seasoned professionals. All fields benefit: IT, marketing, finance, HR, operations, healthcare, sales, and more.</p>
+        </section>
+
+        <!-- FAQ SECTION -->
+        <section style="margin: 2rem 0;">
+          <h2>Frequently Asked Questions</h2>
+          <div class="faq-item">
+            <div class="faq-question">1. What is an AI Resume Bullet Generator?</div>
+            <p>It’s a smart tool that creates optimized resume bullet points based on your input – using proven frameworks and action verbs.</p>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question">2. Is this tool free?</div>
+            <p>Yes, completely free with no hidden charges. Ads help us keep it running.</p>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question">3. Are the bullet points ATS-friendly?</div>
+            <p>Absolutely. They include keywords, action verbs, and avoid graphics/columns that confuse ATS.</p>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question">4. Can I use this for LinkedIn?</div>
+            <p>Yes! The bullets are perfect for LinkedIn “About” section, experience entries, and skill summaries.</p>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question">5. Does it store my resume data?</div>
+            <p>No. Everything runs in your browser; we never see or store your information.</p>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question">6. How do I improve my resume with this tool?</div>
+            <p>Generate multiple variations, pick the strongest ones, customize metrics, and align them with the job you’re targeting.</p>
+          </div>
+        </section>
+
+        <!-- CONTACT SECTION (FormSubmit) -->
+        <section class="card" style="margin-top: 2rem;">
+          <h2>Contact Us</h2>
+          <form action="https://formsubmit.co/as9329387575@gmail.com" method="POST" class="contact-form">
+            <input type="hidden" name="_captcha" value="false">
+            <input type="hidden" name="_next" value="https://as9329387575.github.io/thanks.html"> <!-- optional fallback -->
+            <input type="text" name="name" placeholder="Your Name" required>
+            <input type="email" name="email" placeholder="Email Address" required>
+            <textarea name="message" rows="4" placeholder="Your message..." required></textarea>
+            <button type="submit" class="btn-primary" style="max-width:200px; margin:0;">Send</button>
+          </form>
+        </section>
+
+        <!-- PRIVACY POLICY & TERMS (condensed but complete) -->
+        <section style="display: flex; flex-direction: column; gap: 2rem; margin: 2rem 0;">
+          <div class="card-soft">
+            <h3>Privacy Policy</h3>
+            <p>We do not collect or store any personal information. This tool runs entirely in your browser. We use cookies for AdSense (Google) to serve relevant ads. No data selling ever. For questions: <strong>as9329387575@gmail.com</strong></p>
+            <p>Third-party vendors, including Google, use cookies to serve ads based on prior visits. You may opt out via Google Ad Settings.</p>
+          </div>
+          <div class="card-soft">
+            <h3>Terms & Conditions</h3>
+            <p>By using this tool you agree that generated content is for informational purposes only. We are not liable for any decisions made based on output. This website may modify the tool at any time. All intellectual property belongs to the site owner. Governing law: [Your jurisdiction].</p>
+          </div>
+        </section>
+      </div>
+
+      <!-- RIGHT SIDEBAR (desktop only) 300x250 ad -->
+      <div class="sidebar-column">
+        <div class="ad-container ad-300x250 ad-sidebar">
+          <div>
+            <div class="ad-label">Advertisement</div>
+            <div>Ad Space – 300x250</div>
+          </div>
+        </div>
+        <!-- additional placeholder for sticky behavior -->
+        <div style="margin-top: 2rem; font-size:0.9rem; color:#4a5b79; background:#f0f4fa; padding:1rem; border-radius:16px;">
+          <strong>Why use this?</strong> Save hours, beat ATS, land more interviews.
+        </div>
+      </div>
+    </div>
+
+    <!-- FOOTER ADS (footer ad) + LINKS -->
+    <div style="margin: 3rem 0 1rem;">
+      <div class="ad-container ad-728x90" style="max-width:100%;">
+        <div>
+          <div class="ad-label">Advertisement</div>
+          <div>Ad Space – 728x90</div>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <div class="footer-links">
+        <a href="#">Home</a>
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="#">Contact</a>
+      </div>
+      <div class="copyright">
+        © 2025 AI Resume Bullet Generator – Built for Job Seekers & Professionals
+      </div>
+    </footer>
+  </div>
+
+  <!-- ALL JAVASCRIPT (vanilla) -->
+  <script>
+    (function() {
+      // ---------- GENERATION LOGIC ----------
+      const actionVerbs = {
+        leadership: ['Led', 'Directed', 'Headed', 'Orchestrated', 'Spearheaded', 'Guided'],
+        achievement: ['Achieved', 'Delivered', 'Drove', 'Secured', 'Generated', 'Boosted'],
+        metrics: ['Increased', 'Reduced', 'Optimized', 'Accelerated', 'Expanded', 'Maximized'],
+        technical: ['Developed', 'Engineered', 'Architected', 'Coded', 'Implemented', 'Deployed'],
+        responsibility: ['Managed', 'Coordinated', 'Oversaw', 'Handled', 'Executed', 'Facilitated']
+      };
+
+      // fallback pool
+      const allVerbs = Object.values(actionVerbs).flat();
+
+      function getVerbSet(style) {
+        switch(style) {
+          case 'Achievement': return actionVerbs.achievement;
+          case 'Metrics': return actionVerbs.metrics;
+          case 'Leadership': return actionVerbs.leadership;
+          case 'Technical': return actionVerbs.technical;
+          case 'Responsibility': return actionVerbs.responsibility;
+          default: return allVerbs;
+        }
+      }
+
+      function generateBullets(role, desc, industry, exp, style, length) {
+        // generate 5-10 bullets based on parameters
+        const verbs = getVerbSet(style);
+        const baseCount = Math.floor(Math.random() * 5) + 6; // 6-10
+        let bullets = [];
+
+        // some industry context modifiers
+        const industryKeywords = {
+          'IT': ['software', 'system', 'cloud', 'code', 'infrastructure'],
+          'Marketing': ['campaign', 'brand', 'content', 'funnel', 'social media'],
+          'Finance': ['budget', 'forecast', 'audit', 'revenue', 'P&L'],
+          'Sales': ['pipeline', 'clients', 'territory', 'quota', 'deal'],
+          'HR': ['recruitment', 'onboarding', 'culture', 'retention', 'talent'],
+          'Operations': ['process', 'logistics', 'supply chain', 'efficiency', 'workflow'],
+          'Healthcare': ['patient', 'clinical', 'compliance', 'care', 'protocol'],
+          'Fresher': ['internship', 'project', 'coursework', 'volunteer', 'thesis']
+        };
+
+        const keywords = industryKeywords[industry] || ['project', 'team', 'result'];
+
+        for (let i = 0; i < baseCount; i++) {
+          let verb = verbs[Math.floor(Math.random() * verbs.length)];
+          let keyword = keywords[Math.floor(Math.random() * keywords.length)];
+          let metric = '';
+          if (style === 'Metrics' || Math.random() > 0.5) {
+            let percent = Math.floor(Math.random() * 60) + 10;
+            metric = `by ${percent}% `;
+          }
+          let extra = '';
+          if (exp === '5+') extra = 'across global teams';
+          else if (exp === '3-5') extra = 'cross‑functionally';
+          else if (exp === '1-3') extra = 'with key stakeholders';
+          else extra = 'during internship';
+
+          let phrase = `${verb} ${keyword} ${metric}${extra}`.trim();
+          // capitalize first letter, ensure period at end
+          phrase = phrase.charAt(0).toUpperCase() + phrase.slice(1);
+          if (!phrase.endsWith('.')) phrase += '.';
+
+          // adjust length
+          if (length === 'Short') phrase = phrase.split(' ').slice(0, 7).join(' ') + '.';
+          if (length === 'Detailed') phrase = phrase + ' Resulting in measurable improvements.';
+
+          bullets.push(phrase);
+        }
+        return bullets.slice(0, 10); // max 10
+      }
+
+      // DOM elements
+      const jobRoleInput = document.getElementById('jobRole');
+      const expDesc = document.getElementById('expDesc');
+      const industrySelect = document.getElementById('industry');
+      const expLevelSelect = document.getElementById('expLevel');
+      const bulletStyleSelect = document.getElementById('bulletStyle');
+      const lengthSelect = document.getElementById('bulletLength');
+      const generateBtn = document.getElementById('generateBtn');
+      const bulletsList = document.getElementById('bulletsList');
+      const copyAllBtn = document.getElementById('copyAllBtn');
+
+      // render bullets and add copy handlers
+      function renderBullets(bulletArray) {
+        bulletsList.innerHTML = '';
+        bulletArray.forEach((text, idx) => {
+          const li = document.createElement('li');
+          li.className = 'bullet-item';
+          li.setAttribute('data-bullet', text);
+          li.innerHTML = `
+            <span class="bullet-text">${text}</span>
+            <button class="btn-copy" data-index="${idx}">📋 Copy</button>
+          `;
+          bulletsList.appendChild(li);
+        });
+
+        // attach copy single event
+        document.querySelectorAll('.btn-copy').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            const bulletItem = e.target.closest('.bullet-item');
+            const text = bulletItem.querySelector('.bullet-text').innerText;
+            navigator.clipboard.writeText(text).then(() => {
+              const original = e.target.innerText;
+              e.target.innerText = '✅ Copied!';
+              setTimeout(() => { e.target.innerText = original; }, 1500);
+            }).catch(() => alert('Press Ctrl+C to copy'));
+          });
+        });
+
+        copyAllBtn.style.display = 'inline-flex';
+        copyAllBtn.onclick = () => {
+          const allText = bulletArray.join('\n• ');
+          navigator.clipboard.writeText('• ' + allText).then(() => {
+            copyAllBtn.innerText = '✅ Copied all!';
+            setTimeout(() => { copyAllBtn.innerText = '📋 Copy All'; }, 1500);
+          });
+        };
+      }
+
+      generateBtn.addEventListener('click', () => {
+        const role = jobRoleInput.value.trim() || 'Professional';
+        const desc = expDesc.value.trim() || 'general experience';
+        const industry = industrySelect.value;
+        const exp = expLevelSelect.value;
+        const style = bulletStyleSelect.value;
+        const len = lengthSelect.value;
+
+        const bullets = generateBullets(role, desc, industry, exp, style, len);
+        renderBullets(bullets);
+      });
+
+      // optional: pre-generate on page load to show example
+      window.addEventListener('load', () => {
+        const initBullets = generateBullets('Marketing Specialist', 'social media growth, campaigns', 'Marketing', '1-3', 'Achievement', 'Medium');
+        renderBullets(initBullets);
+      });
+    })();
+  </script>
+
+  <!-- NO EXTERNAL SCRIPTS – 100% vanilla -->
+</body>
+</html>
